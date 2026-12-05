@@ -452,9 +452,11 @@ function buildLilyScene() {
 // 3b. SPECIES: REMBRANDT TULIP (GOBLET TEPALS, FEATHERED FLAMES, INDIGO EYE)
 // ============================================================================
 const TULIP_C = {
-  crimson: [0.84, 0.08, 0.28], pink: [0.96, 0.35, 0.54], pale: [1.0, 0.88, 0.91], deep: [0.42, 0.01, 0.14],
-  indigo: [0.12, 0.03, 0.20], gold: [0.94, 0.78, 0.20], backPink: [0.82, 0.44, 0.56], backGreen: [0.60, 0.68, 0.34],
-  wiltY: [0.90, 0.72, 0.28], wiltP: [0.82, 0.34, 0.48], leafD: [0.11, 0.27, 0.12], leafL: [0.34, 0.54, 0.36]
+  // Yellow tulip palette (keys kept from the original pink version): crimson=deep golden yellow, pink=bright lemon yellow,
+  // pale=cream rim, deep=amber centre line, gold=orange throat ring, backPink=outer back yellow
+  crimson: [0.96, 0.72, 0.05], pink: [1.0, 0.89, 0.24], pale: [1.0, 0.97, 0.72], deep: [0.66, 0.40, 0.02],
+  indigo: [0.14, 0.06, 0.05], gold: [0.98, 0.52, 0.06], backPink: [0.92, 0.74, 0.18], backGreen: [0.62, 0.70, 0.30],
+  wiltY: [0.93, 0.80, 0.30], wiltP: [0.76, 0.50, 0.12], leafD: [0.11, 0.27, 0.12], leafL: [0.34, 0.54, 0.36]
 };
 
 // Tulip goblet tepal surface: rounded bowl base, smooth concave cup, subtle dorsal keel, gentle rim flare
@@ -548,8 +550,8 @@ function addTulipTepal(fr, o, mode, nPts, nHair) {
     d = norm([d[0] + rnd(-0.42, 0.42), d[1] + rnd(-0.42, 0.42), d[2] + rnd(-0.42, 0.42)]);
     const len = o.L * rnd(0.024, 0.072) * (rand() < 0.08 ? 2.1 : 1) * (mode === 'leaf' ? 0.58 : 1);
     const W = fr.pt(P), V = fr.dir(d).map(x => x * len);
-    const base = mode === 'leaf' ? [0.46, 0.64, 0.40] : mode === 'wilt' ? [0.96, 0.88, 0.62] : [0.98, 0.82, 0.87];
-    const tip = mode === 'leaf' ? [0.72, 0.84, 0.62] : [1, 0.96, 0.96];
+    const base = mode === 'leaf' ? [0.46, 0.64, 0.40] : mode === 'wilt' ? [0.96, 0.88, 0.62] : [1.0, 0.90, 0.48];
+    const tip = mode === 'leaf' ? [0.72, 0.84, 0.62] : [1, 0.98, 0.84];
     const seed = rand();
     put(HAIR, W, base, V, seed, 0);
     put(HAIR, W, tip, V, seed, 1);
@@ -637,7 +639,7 @@ function addTulipBud(center, axis, L) {
     const p = fr.pt([rad * Math.cos(th), rad * Math.sin(th), s * L]);
     let n = fr.dir(norm([Math.cos(th), Math.sin(th), 0.22 - s * 0.45]));
     if (n[2] < 0) n = n.map(x => -x);
-    let c = mix3([0.32, 0.54, 0.20], [0.88, 0.34, 0.48], smooth(0.30, 0.90, s));
+    let c = mix3([0.32, 0.54, 0.20], [0.98, 0.80, 0.14], smooth(0.30, 0.90, s));
     if (seam < -0.72) c = mix3(c, [0.24, 0.42, 0.16], 0.55);
     const sh = (0.32 + 0.8 * Math.max(0, n[0] * LIGHT[0] + n[1] * LIGHT[1] + n[2] * LIGHT[2])) * rnd(0.85, 1.15);
     put(PTS, p, c.map(x => Math.min(1, x * sh)), [0, 0, 0], rand(), 0);
@@ -645,7 +647,7 @@ function addTulipBud(center, axis, L) {
     if (i % 22 === 0) {
       const d = fr.dir(norm([Math.cos(th) + rnd(-0.4, 0.4), Math.sin(th) + rnd(-0.4, 0.4), rnd(-0.3, 0.5)])).map(x => x * L * rnd(0.02, 0.05));
       const seed = rand();
-      put(HAIR, p, [0.86, 0.88, 0.60], d, seed, 0);
+      put(HAIR, p, [0.92, 0.88, 0.50], d, seed, 0);
       put(HAIR, p, [1, 0.98, 0.92], d, seed, 1);
     }
   }
@@ -677,7 +679,7 @@ function buildTulipScene() {
   addTulip(wilt.c, wilt.a, wilt.L, { wilt: true, open: wilt.open, n: 9500 });
   for (const f of F) addTulip(f.c, f.a, f.L, { open: f.open, n: 14000 });
 
-  addConnections(6000, [1.0, 0.95, 0.93]);
+  addConnections(6000, [1.0, 0.96, 0.80]);
 }
 
 // ============================================================================
